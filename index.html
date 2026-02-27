@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Soren – Home</title>
+<style>
+
+body{
+margin:0;
+background:#2f161a;
+color:#2f161a;
+font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; 
+}
+
+
+.header-title{
+  text-align:center;
+  font-size:64px;
+  font-style: italic; 
+  color:#e6d4c9;
+  margin-top:16px;
+  margin-bottom:6px;
+}
+
+
+.nav-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 20px 12px 20px;
+}
+
+.nav-links{display:flex;gap:18px;}
+.nav-links button{
+  background:transparent;
+  border:1px solid #c39d8a;
+  border-radius:12px;
+  padding:6px 12px;
+  color:#e6d4c9;
+  font-family:inherit;
+  font-style: italic; 
+  cursor:pointer;
+}
+
+.nav-links button.active{
+  background:rgba(182,195,138,0.2);
+}
+
+
+.drawn-star{
+  position: relative;
+  width: 28px;
+  height: 28px;
+}
+
+.drawn-star:before,
+.drawn-star:after{
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 28px;
+  background: #e6d4c9;
+}
+
+.drawn-star:after{
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.drawn-star:before{
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.drawn-star span{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:2px;
+  height:28px;
+  background:#e6d4c9;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+.nav-star{
+  font-size: 32px;
+  color: #e6d4c9;
+  line-height: 1;
+}
+
+
+.page{
+padding:20px;
+max-width:1000px;
+margin:0 auto;
+}
+
+h1{
+color:#e6d4c9;
+font-weight:normal;
+}
+
+
+.notes-row{
+  display:flex;
+  gap:24px;
+  flex-wrap:wrap;
+}
+
+.note{
+  position:relative; 
+  flex:1;
+  min-width:280px;
+  max-width:480px;
+  padding:22px 18px 18px 18px; 
+  background:#f1e6d0; 
+  border-radius:16px;
+  box-shadow: 2px 4px 8px rgba(0,0,0,0.25);
+  transform: rotate(-1deg);
+}
+
+.note:nth-child(2){
+  transform: rotate(1deg);
+}
+
+
+.tape{
+  position:absolute;
+  top:-8px;
+  left:50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width:120px;
+  height:28px;
+  background: rgba(255,255,255,0.55);
+  border-left: 1px dashed rgba(0,0,0,0.1);
+  border-right: 1px dashed rgba(0,0,0,0.1);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.note h3{
+  margin-top:10px;
+  font-weight:normal;
+  border-bottom:1px solid #2f161a;
+  padding-bottom:6px;
+}
+</style>
+</head>
+<body>
+
+
+<div class="header-title">Soren</div>
+
+
+<div class="nav-bar">
+  <div class="nav-links">
+    <button class="active">Home</button>
+    <button onclick="location.href='solo.html'">Solo Mode</button>
+    <button onclick="location.href='pair.html'">Pair Mode</button>
+    <button onclick="location.href='badges.html'">Badges</button>
+  </div>
+
+
+  <div class="drawn-star"><span></span></div>
+</div>
+
+<div class="page">
+<h1>Home Page</h1>
+
+<div class="notes-row">
+  <div class="note">
+    <div class="tape"></div>
+    <h3>Soren’s main aim</h3>
+    <p>Soren is designed to be a calm, supportive, and judgment-free space for students. Its aim is to help you slow down, reflect on your thoughts, and build confidence in your ideas without pressure, competition, or comparison to others. Soren encourages emotional safety, self-expression, and personal growth through gentle activities and positive reinforcement.</p>
+  </div>
+
+  <div class="note">
+    <div class="tape"></div>
+    <h3>How this website works</h3>
+    <p>Use the navigation at the top to move through Soren:</p>
+    <ul>
+      <li><strong>Solo Mode</strong> – choose this if you want to work independently, think quietly, and reflect on your own.</li>
+      <li><strong>Pair Mode</strong> – choose this if you want to work with a partner, share ideas, and discuss before submitting.</li>
+      <li><strong>Badges</strong> – go here to see your progress, earned badges, and how your growth is developing over time.</li>
+    </ul>
+  </div>
+</div>
+</div>
+</body>
+</html>

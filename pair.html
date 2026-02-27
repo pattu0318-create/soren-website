@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Soren – Pair Mode</title>
+<style>
+body{
+  margin:0;
+  background:#2f161a;
+  color:#2f161a;
+  font-family:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+
+.header-title{
+  text-align:center;
+  font-size:64px;
+  font-style:italic;
+  color:#e6d4c9;
+  margin:12px 0 6px 0;
+}
+
+
+.nav-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 20px 12px 20px;
+}
+
+.nav-links{
+  display:flex;
+  gap:18px;
+}
+
+.nav-links button{
+  background:transparent;
+  border:1px solid #b6c38a;
+  border-radius:12px;
+  padding:6px 12px;
+  color:#e6d4c9;
+  font-style:italic;
+  cursor:pointer;
+}
+
+.nav-links button.active{
+  background:rgba(182,195,138,0.2);
+}
+
+
+.drawn-star{
+  position:relative;
+  width:32px;
+  height:32px;
+}
+.drawn-star::before,
+.drawn-star::after,
+.drawn-star span::before,
+.drawn-star span::after,
+.drawn-star b{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:2px;
+  height:32px;
+  background:#e6d4c9;
+}
+.drawn-star::before{transform:translate(-50%,-50%) rotate(0deg);}
+.drawn-star::after{transform:translate(-50%,-50%) rotate(72deg);}
+.drawn-star span::before{transform:translate(-50%,-50%) rotate(144deg);}
+.drawn-star span::after{transform:translate(-50%,-50%) rotate(216deg);}
+.drawn-star b{transform:translate(-50%,-50%) rotate(288deg);}
+
+
+.page{
+  max-width:1100px;
+  margin:0 auto;
+  padding:24px;
+}
+
+h1{
+  color:#e6d4c9;
+  font-weight:normal;
+}
+
+.subtext{
+  color:#e6d4c9;
+  opacity:0.8;
+  margin-bottom:20px;
+}
+
+
+.pair-layout{
+  display:flex;
+  gap:32px;
+  align-items:flex-start;
+}
+
+
+.box{
+  background:#f1e6d0;
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:20px;
+  text-align:center;
+  font-style:italic;
+  font-size:18px;
+  box-shadow:2px 4px 8px rgba(0,0,0,0.25);
+  max-width:800px;
+}
+
+
+.pair-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  max-width:900px;
+  margin-bottom:20px;
+}
+
+textarea{
+  width:100%;
+  height:180px;         
+  border-radius:12px;
+  padding:12px 14px;
+  border:1px solid #b6c38a;
+  font-family:"Cormorant Garamond", serif;
+  font-size:17px;
+  text-align:left;
+  vertical-align:top;   
+}
+
+
+.center{
+  display:flex;
+  justify-content:center;
+}
+
+.done-btn{
+  padding:10px 20px;
+  border:none;
+  border-radius:12px;
+  background:#6b85ff;
+  color:white;
+  font-style:italic;
+  cursor:pointer;
+}
+
+
+.tree-side{
+  width:220px;
+  text-align:center;
+}
+
+.tree-visual{
+  font-size:90px;
+  transition:transform 0.8s ease, font-size 0.8s ease;
+}
+
+.tree-stage-0::after{content:"🌱";}
+.tree-stage-1::after{content:"🌿";}
+.tree-stage-2::after{content:"🪴";}
+.tree-stage-3{font-size:110px;}
+.tree-stage-3::after{content:"🌲";}
+.tree-stage-4{font-size:140px;}
+.tree-stage-4::after{content:"🎄";}
+
+.round-label{
+  color:#e6d4c9;
+  margin-top:8px;
+}
+</style>
+</head>
+<body>
+
+<div class="header-title">Soren</div>
+
+<div class="nav-bar">
+  <div class="nav-links">
+    <button onclick="location.href='homesoren.html'">Home</button>
+    <button onclick="location.href='solo.html'">Solo</button>
+    <button class="active">Pair</button>
+    <button onclick="location.href='badges.html'">Badges</button>
+  </div>
+  <div class="drawn-star"><span></span><b></b></div>
+</div>
+
+<div class="page">
+<h1>Pair Mode</h1>
+<div class="subtext">Both partners must agree before submitting.</div>
+
+<div class="pair-layout">
+
+<div class="questions-area">
+
+<div class="box" id="pair-question">
+Why do leap years exist?
+</div>
+
+<div class="pair-grid">
+  <textarea id="partnerA" placeholder="Partner A response..."></textarea>
+  <textarea id="partnerB" placeholder="Partner B response..."></textarea>
+</div>
+
+<div class="center">
+  <button class="done-btn" onclick="checkPairAnswer()">Done Together</button>
+</div>
+
+</div>
+
+<div class="tree-side">
+  <div id="tree" class="tree-visual tree-stage-0"></div>
+  <div id="roundLabel" class="round-label">Round 1 of 5</div>
+</div>
+
+</div>
+</div>
+
+<script>
+const pairQuestions = [
+  "Why do leap years exist?",
+  "What is the main reason the sky appears blue during the day?",
+  "Which invention had the biggest impact on spreading knowledge and why?",
+  "Why do some countries drive on the left side of the road?",
+  "What causes tides on Earth?",
+  "Why is Antarctica the driest continent even though it’s covered in ice?",
+  "What does “carbon footprint” mean?",
+  "Why are passwords with symbols and numbers more secure?",
+  "What is the main difference between renewable and non-renewable resources?",
+  "Why is freedom of the press important in a democracy?",
+  "What happens to energy when it is “lost”?",
+  "Why do time zones exist?",
+  "What is artificial intelligence in simple terms?",
+  "Why do metals expand when heated?",
+  "What is one major challenge caused by rapid urbanisation?"
+];
+
+const pairAnswers = [
+  ["365.25","extra day","orbit"],
+  ["blue","scatter","wavelength"],
+  ["printing press","books","spread"],
+  ["britain","historical","colonies"],
+  ["moon","gravity","gravitational"],
+  ["little rain","low precipitation","desert"],
+  ["greenhouse","emissions","carbon"],
+  ["harder to guess","symbols","numbers"],
+  ["renewable","non-renewable","replace"],
+  ["accountable","information","democracy"],
+  ["transferred","heat","energy"],
+  ["daylight","rotation","earth"],
+  ["machines","intelligence","tasks"],
+  ["particles","expand","heated"],
+  ["overcrowding","housing","transport"]
+];
+
+let pairIndex = 0;
+let currentRound = 0;
+const questionsPerRound = 3;
+const totalRounds = 5;
+
+function checkPairAnswer(){
+  const a = document.getElementById("partnerA").value.toLowerCase();
+  const b = document.getElementById("partnerB").value.toLowerCase();
+
+  const keywords = pairAnswers[pairIndex];
+  const combinedText = a + " " + b;
+
+  const isCorrect = keywords.some(k => combinedText.includes(k));
+
+  if(!isCorrect){
+    alert("Discuss again and refine your answer.");
+    return;
+  }
+
+  pairIndex++;
+
+  if(pairIndex < pairQuestions.length){
+    document.getElementById("pair-question").textContent = pairQuestions[pairIndex];
+    document.getElementById("partnerA").value = "";
+    document.getElementById("partnerB").value = "";
+
+    if(pairIndex % questionsPerRound === 0){
+      currentRound++;
+      document.getElementById("tree").className =
+        "tree-visual tree-stage-" + currentRound;
+      document.getElementById("roundLabel").textContent =
+        `Round ${currentRound+1} of ${totalRounds}`;
+    }
+  } else {
+    document.getElementById("pair-question").textContent =
+      "All questions completed — reflect together.";
+    document.getElementById("tree").className =
+      "tree-visual tree-stage-4";
+    document.getElementById("roundLabel").textContent =
+      "All rounds complete 🎄";
+  }
+}
+</script>
+
+</body>
+</html>

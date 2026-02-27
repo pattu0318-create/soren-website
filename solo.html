@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Soren – Solo Mode</title>
+<style>
+body{margin:0;background:#2f161a;color:#2f161a;font-family:"Cormorant Garamond", Georgia, "Times New Roman", serif;}
+.header-title{text-align:center;font-size:64px;font-style:italic;color:#e6d4c9;margin:12px 0 6px 0;}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 20px 12px 20px;}
+.nav-links{display:flex;gap:18px;}
+.nav-links button{background:transparent;border:1px solid #b6c38a;border-radius:12px;padding:6px 12px;color:#e6d4c9;font-style:italic;cursor:pointer;}
+.nav-links button.active{background:rgba(182,195,138,0.2);}
+.drawn-star{position:relative;width:32px;height:32px;}
+.drawn-star::before,.drawn-star::after,.drawn-star span::before,.drawn-star span::after,.drawn-star b{content:"";position:absolute;left:50%;top:50%;width:2px;height:32px;background:#e6d4c9;}
+.drawn-star::before{transform:translate(-50%,-50%) rotate(0deg);} .drawn-star::after{transform:translate(-50%,-50%) rotate(72deg);} .drawn-star span::before{transform:translate(-50%,-50%) rotate(144deg);} .drawn-star span::after{transform:translate(-50%,-50%) rotate(216deg);} .drawn-star b{transform:translate(-50%,-50%) rotate(288deg);} 
+.page{max-width:1100px;margin:0 auto;padding:24px;} h1{color:#e6d4c9;font-weight:normal;} .subtext{color:#e6d4c9;opacity:0.8;margin-bottom:20px;}
+
+
+.solo-layout{display:flex;gap:32px;align-items:flex-start;} .questions-area{flex:1;} .tree-side{width:220px;text-align:center;}
+
+
+.tree-visual{font-size:90px;transition:transform 0.8s ease, font-size 0.8s ease;}
+.tree-stage-0::after{content:"🌱";} .tree-stage-1::after{content:"🌿";} .tree-stage-2::after{content:"🪴";} .tree-stage-3{font-size:110px;} .tree-stage-3::after{content:"🌲";} .tree-stage-4{font-size:140px;} .tree-stage-4::after{content:"🎄";} .round-label{color:#e6d4c9;margin-top:8px;}
+
+
+.round{display:none;} .round.active{display:block;} .q-step{display:none;} .q-step.active{display:block;}
+.question-block{background:#f1e6d0;border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:2px 4px 8px rgba(0,0,0,0.25);} .question{margin-bottom:12px;font-style:italic;font-size:18px;font-weight:600;}
+
+
+.options{display:flex;flex-direction:column;gap:8px;} .option-btn{padding:8px 10px;border-radius:10px;border:1px solid #b6c38a;background:white;cursor:pointer;text-align:left;} .option-btn.correct{border-color:#4caf50;} .option-btn.wrong{border-color:#e53935;} 
+
+.feedback{margin-top:8px;font-style:italic;display:none;}
+</style>
+</head>
+<body>
+<div class="header-title">Soren</div>
+<div class="nav-bar">
+  <div class="nav-links">
+    <button onclick="location.href='file:///Users/annushkapatel/Documents/design%20/homesoren.html'">Home</button>
+    <button class="active">Solo</button>
+    <button onclick="location.href='pair.html'">Pair</button>
+    <button onclick="location.href='badges.html'">Badges</button>
+  </div>
+  <div class="drawn-star"><span></span><b></b></div>
+</div>
+
+<div class="page">
+<h1>Solo Mode</h1>
+<div class="subtext">Choose the correct answer to move forward.</div>
+
+<div class="solo-layout">
+<div class="questions-area">
+
+
+<div class="round active" id="round-0">
+  <div class="q-step active" id="r0q0">
+    <div class="question-block">
+      <div class="question">A clock shows 3:15. What is the smaller angle between the hour and minute hand?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkAnswer(this,false)">15°</button>
+        <button class="option-btn" onclick="checkAnswer(this,true)">7.5°</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">30°</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">22.5°</button>
+      </div>
+      <div class="feedback">Correct — moving on.</div>
+    </div>
+  </div>
+  <div class="q-step" id="r0q1">
+    <div class="question-block">
+      <div class="question">If all roses are flowers and some flowers fade quickly, can we say all roses fade quickly?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkAnswer(this,false)">Yes</button>
+        <button class="option-btn" onclick="checkAnswer(this,true)">Cannot be determined</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">No</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">Sometimes</button>
+      </div>
+      <div class="feedback">Correct — moving on.</div>
+    </div>
+  </div>
+  <div class="q-step" id="r0q2">
+    <div class="question-block">
+      <div class="question">What comes next in the sequence: 1, 4, 9, 16, __ ?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkAnswer(this,false)">20</button>
+        <button class="option-btn" onclick="checkAnswer(this,true)">25</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">24</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">30</button>
+      </div>
+      <div class="feedback">Correct — round complete.</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="round" id="round-1">
+  <div class="q-step active" id="r1q0">
+    <div class="question-block">
+      <div class="question">You flip a coin 3 times. What is the probability of getting at least one head?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkAnswer(this,false)">3/4</button>
+        <button class="option-btn" onclick="checkAnswer(this,true)">7/8</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">1/2</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">5/8</button>
+      </div>
+      <div class="feedback">Correct — moving on.</div>
+    </div>
+  </div>
+  <div class="q-step" id="r1q1">
+    <div class="question-block">
+      <div class="question">Which statement is always true?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkAnswer(this,true)">All squares are rectangles</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">All rectangles are squares</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">All circles are spheres</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">All triangles are right-angled</button>
+      </div>
+      <div class="feedback">Correct — moving on.</div>
+    </div>
+  </div>
+  <div class="q-step" id="r1q2">
+    <div class="question-block">
+      <div class="question">A shop gives 20% off on ₹500. What is the final price?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkAnswer(this,false)">₹450</button>
+        <button class="option-btn" onclick="checkAnswer(this,true)">₹400</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">₹420</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">₹380</button>
+      </div>
+      <div class="feedback">Correct — round complete.</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="round" id="round-2">
+  <div class="q-step active" id="r2q0">
+    <div class="question-block">
+      <div class="question">If today is Monday, what day will it be after 100 days?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkAnswer(this,false)">Tuesday</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">Thursday</button>
+        <button class="option-btn" onclick="checkAnswer(this,true)">Wednesday</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">Sunday</button>
+      </div>
+      <div class="feedback">Correct — moving on.</div>
+    </div>
+  </div>
+  <div class="q-step" id="r2q1">
+    <div class="question-block">
+      <div class="question">Which number does not fit the pattern: 2, 6, 12, 20, 30?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkAnswer(this,false)">2</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">12</button>
+        <button class="option-btn" onclick="checkAnswer(this,true)">30</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">6</button>
+      </div>
+      <div class="feedback">Correct — moving on.</div>
+    </div>
+  </div>
+  <div class="q-step" id="r2q2">
+    <div class="question-block">
+      <div class="question">A bat and a ball together cost ₹110. The bat costs ₹100 more than the ball. How much does the ball cost?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkAnswer(this,true)">₹5</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">₹10</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">₹15</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">₹20</button>
+      </div>
+      <div class="feedback">Correct — round complete.</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="round" id="round-3">
+  <div class="q-step active" id="r3q0">
+    <div class="question-block">
+      <div class="question">Which option shows cause and effect correctly?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkAnswer(this,true)">It rained → roads became wet</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">Roads were wet → it rained</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">Clouds were white → it rained</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">Sun shone → roads became wet</button>
+      </div>
+      <div class="feedback">Correct — moving on.</div>
+    </div>
+  </div>
+  <div class="q-step" id="r3q1">
+    <div class="question-block">
+      <div class="question">What is the next letter in the pattern: A, C, F, J, __ ?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkAnswer(this,false)">M</button>
+        <button class="option-btn" onclick="checkAnswer(this,true)">O</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">P</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">N</button>
+      </div>
+      <div class="feedback">Correct — moving on.</div>
+    </div>
+  </div>
+  <div class="q-step" id="r3q2">
+    <div class="question-block">
+      <div class="question">If the ratio of boys to girls is 3:5 and there are 40 students, how many boys are there?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkAnswer(this,false)">20</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">25</button>
+        <button class="option-btn" onclick="checkAnswer(this,true)">15</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">10</button>
+      </div>
+      <div class="feedback">Correct — round complete.</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="round" id="round-4">
+  <div class="q-step active" id="r4q0">
+    <div class="question-block">
+      <div class="question">Which graph best shows change over time?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkAnswer(this,true)">Line graph</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">Pie chart</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">Bar graph</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">Table</button>
+      </div>
+      <div class="feedback">Correct — moving on.</div>
+    </div>
+  </div>
+  <div class="q-step" id="r4q1">
+    <div class="question-block">
+      <div class="question">If you rearrange the letters of "LISTEN", which word do you get?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkAnswer(this,false)">TENSIL</button>
+        <button class="option-btn" onclick="checkAnswer(this,true)">SILENT</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">TINSEL</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">SENTIL</button>
+      </div>
+      <div class="feedback">Correct — moving on.</div>
+    </div>
+  </div>
+  <div class="q-step" id="r4q2">
+    <div class="question-block">
+      <div class="question">Which situation best represents fair decision-making?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkAnswer(this,false)">One person decides for everyone</button>
+        <button class="option-btn" onclick="checkAnswer(this,true)">Everyone votes</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">The teacher decides</button>
+        <button class="option-btn" onclick="checkAnswer(this,false)">The oldest person decides</button>
+      </div>
+      <div class="feedback">Correct — all rounds complete.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="tree-side">
+  <div id="tree" class="tree-visual tree-stage-0"></div>
+  <div id="roundLabel" class="round-label">Round 1 of 5</div>
+</div>
+</div>
+</div>
+
+<script>
+let currentRound = 0;
+let questionInRound = 0;
+const totalRounds = 5;
+const questionsPerRound = 3;
+
+function checkAnswer(btn, isCorrect){
+  const block = btn.closest('.question-block');
+  const feedback = block.querySelector('.feedback');
+
+  if(isCorrect){
+    btn.classList.add('correct');
+    feedback.style.display = 'block';
+
+    setTimeout(()=>{
+      feedback.style.display = 'none';
+      nextStep();
+    }, 800);
+  } else {
+    btn.classList.add('wrong');
+    setTimeout(()=>btn.classList.remove('wrong'), 600);
+  }
+}
+
+function nextStep(){
+  document.getElementById(`r${currentRound}q${questionInRound}`).classList.remove('active');
+  questionInRound++;
+
+  if(questionInRound < questionsPerRound){
+    document.getElementById(`r${currentRound}q${questionInRound}`).classList.add('active');
+  } else {
+    document.getElementById(`round-${currentRound}`).classList.remove('active');
+    questionInRound = 0;
+    currentRound++;
+
+    if(currentRound < totalRounds){
+      document.getElementById('tree').className = 'tree-visual tree-stage-' + currentRound;
+      document.getElementById('roundLabel').textContent = `Round ${currentRound+1} of ${totalRounds}`;
+      document.getElementById(`round-${currentRound}`).classList.add('active');
+      document.getElementById(`r${currentRound}q0`).classList.add('active');
+    } else {
+      document.getElementById('tree').className = 'tree-visual tree-stage-4';
+      document.getElementById('roundLabel').textContent = 'All rounds complete 🌳';
+    }
+  }
+}
+</script>
+</body>
+</html>
